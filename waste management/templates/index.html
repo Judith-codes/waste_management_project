@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Local Waste Complaint & Tracking</title>
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <link rel="stylesheet" href="/static/css/style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <h1>🌱 Smart Local Waste Tracker</h1>
+        <a href="/login" class="btn btn-secondary shadow-sm">Admin Login</a>
+    </header>
+    <main class="container">
+        <div class="sidebar">
+            <div class="card form-card shadow-md glass">
+                <h2 style="color: var(--primary-color);">Report Waste Issue</h2>
+                <form id="complaintForm" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label for="description">Description</label>
+                        <textarea id="description" name="description" placeholder="Describe the waste issue..." required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="location">Location Context</label>
+                        <input type="text" id="location" name="location" placeholder="E.g. Near Central Park" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="image">Garbage Image (Optional)</label>
+                        <input type="file" id="image" name="image" accept="image/*" class="file-input">
+                    </div>
+                    <div class="form-group map-instruction">
+                        <p style="font-size: 0.875rem; color: var(--text-muted); margin-bottom: 0.5rem;">📍 Click on the map to set the exact location</p>
+                        <input type="hidden" id="latitude" name="latitude" required>
+                        <input type="hidden" id="longitude" name="longitude" required>
+                        <div id="selectedCoords" class="coords-display">No location selected</div>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 shadow-sm">Report Issue</button>
+                    <div id="formMessage" style="margin-top: 1rem; text-align: center; font-weight: 500;"></div>
+                </form>
+            </div>
+            <div class="card list-card shadow-md glass" style="flex: 1; display: flex; flex-direction: column;">
+                <h2>Recent Complaints</h2>
+                <div id="publicComplaintList" class="complaint-list" style="flex: 1; overflow-y: auto;">
+                    <!-- Dynamic -->
+                </div>
+            </div>
+        </div>
+        <div class="map-container shadow-md">
+            <div id="map"></div>
+        </div>
+    </main>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script src="/static/js/main.js"></script>
+</body>
+</html>

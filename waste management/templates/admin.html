@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <h1>🛡️ Admin Dashboard</h1>
+        <div>
+            <a href="/" class="btn btn-secondary shadow-sm">View Map</a>
+            <button onclick="logout()" class="btn btn-primary shadow-sm" style="margin-left: 0.5rem;">Logout</button>
+        </div>
+    </header>
+    <main class="admin-container">
+        <div class="card shadow-md glass">
+            <h2 style="color: var(--primary-color);">All Complaints</h2>
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Image</th>
+                            <th>Date</th>
+                            <th>Location</th>
+                            <th>Description</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminTableBody">
+                        <!-- Dynamic details -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+    <script src="/static/js/admin.js"></script>
+</body>
+</html>
